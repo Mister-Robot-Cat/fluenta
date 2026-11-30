@@ -1,27 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { getCourseById, getLessonsByCourse } from '../api/courses';
-import type { Course, Lesson } from '../api/courses';
+import { useCourseDetail } from '../hooks/useCourseDetail';
 
 const CourseDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const [course, setCourse] = useState<Course | null>(null);
-  const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { course, lessons, loading, error } = useCourseDetail(id);
   const [expanded, setExpanded] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (!id) return;
-    Promise.all([getCourseById(Number(id)), getLessonsByCourse(Number(id))])
-      .then(([c, l]) => {
-        setCourse(c);
-        setLessons(l);
-      })
-      .catch(console.error)
-      .finally(() => setLoading(false));
-  }, [id]);
-
   if (loading) return <div className="page-container loading-spinner">Loading...</div>;
+  if (error) return <div className="page-container"><div className="error-message">{error}</div></div>;
   if (!course) return <div className="page-container">Course not found.</div>;
 
   const roomId = `course-${id}`;

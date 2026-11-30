@@ -16,9 +16,10 @@
 
 ## Architecture & Refactoring
 - [x] Extract a shared `apiFetch` helper (`api/http.ts`); `courses.ts` migrated
-- [ ] Migrate remaining authenticated calls to `apiFetch`
+- [x] Migrate remaining authenticated calls to `apiFetch` (only unauthenticated auth calls remain on raw fetch)
 - [x] Move API base URLs to `import.meta.env` instead of hardcoded `localhost:8081`
 - [x] Extract a `useCourses` hook from `Courses.tsx`
+- [x] Extract a `useCourseDetail` hook from `CourseDetail.tsx` (surfaces load errors)
 
 ## Performance & Polish
 - [x] Lazy-load route pages with `React.lazy`
