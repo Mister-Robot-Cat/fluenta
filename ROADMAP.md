@@ -11,6 +11,7 @@
 - [x] Vitest setup and tests for `api/auth` and `api/courses`
 - [x] Tests for `AuthContext` (login/logout, localStorage restore)
 - [x] Tests for `ProtectedRoute`
+- [x] Tests for the Login and Register pages
 - [ ] Controller tests for `LessonController` and `EnrollmentController`
 - [x] Tests for the classroom STOMP client (`api/classroom.ts`)
 
